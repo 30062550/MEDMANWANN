@@ -57,9 +57,9 @@ export default async function AdminDashboardPage() {
       value: formatTHB(totalRevenue),
       customIcon: "฿",
     },
-    {
-      label: "ผู้ใช้ใหม่ (30 วัน)",
-      value: String(newUsersCount || 0),
+        {
+      label: "ผู้ใช้ทั้งหมด",
+      value: String(totalUsersCount || 0),
       icon: UserPlus,
     },
     {

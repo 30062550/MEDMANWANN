@@ -38,12 +38,10 @@ export default async function AdminDashboardPage() {
     .select("id", { count: "exact", head: true })
     .eq("is_active", true);
 
-  // ผู้ใช้ใหม่ในช่วง 30 วันล่าสุด
-  const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-  const { count: newUsersCount } = await supabase
+    // ผู้ใช้ทั้งหมด
+  const { count: totalUsersCount } = await supabase
     .from("profiles")
-    .select("id", { count: "exact", head: true })
-    .gte("created_at", thirtyDaysAgo);
+    .select("id", { count: "exact", head: true });
 
   const { data: recentOrders } = await supabase
     .from("orders")
